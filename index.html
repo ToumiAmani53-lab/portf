@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toumi Amani — Agricultural Engineering & Web Development</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #f4f8fb;
+    --bg-alt: #e4edf4;
+    --bg-card: #ffffff;
+    --text: #102A43;
+    --text-dim: #3e5871;
+    --text-faint: #62798f;
+    --navy: #102A43;
+    --green: #15803d;
+    --green-dark: #166534;
+    --amber: #2f5d8a;
+    --gold: #22C55E;
+    --teal: #15803d;
+    --line: rgba(16,42,67,0.12);
+    --line-strong: rgba(16,42,67,0.22);
+    --radius: 4px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{ background:var(--green); color:#ffffff; }
+
+  h1,h2,h3{ font-family:'Fraunces', serif; font-weight:600; letter-spacing:-0.01em; }
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 32px; }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:#102A43;
+    border-bottom:3px solid #22C55E;
+  }
+  nav.wrap{ display:flex; align-items:center; justify-content:space-between; height:72px; }
+  .logo{ font-family:'Fraunces', serif; font-weight:600; font-size:1.15rem; letter-spacing:0.02em; color:#ffffff; text-decoration:none; }
+  .logo span{ color:#22C55E; }
+  .navlinks{ display:flex; gap:36px; list-style:none; }
+  .navlinks a{ color:#c9d6e2; text-decoration:none; font-size:0.88rem; letter-spacing:0.03em; text-transform:uppercase; transition:color .2s; }
+  .navlinks a:hover, .navlinks a:focus-visible{ color:#22C55E; }
+  .navtoggle{ display:none; background:none; border:none; color:var(--text); font-size:1.5rem; cursor:pointer; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh; display:flex; align-items:center;
+    padding-top:110px; padding-bottom:60px;
+    position:relative;
+    background:
+      radial-gradient(ellipse 900px 500px at 85% 15%, rgba(34,197,94,0.18), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 10% 90%, rgba(16,42,67,0.09), transparent 60%);
+  }
+  .hero-grid{ display:grid; grid-template-columns:1.15fr 0.85fr; gap:56px; align-items:center; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono', monospace; font-size:0.78rem; letter-spacing:0.08em;
+    color:var(--green); text-transform:uppercase; margin-bottom:22px;
+  }
+  .eyebrow::before{ content:''; width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 0 4px rgba(34,197,94,0.22); }
+  .hero h1{ font-size:clamp(2.6rem, 5.4vw, 4.4rem); line-height:1.03; color:var(--text); margin-bottom:20px; }
+  .hero h1 em{ font-style:italic; color:var(--green); font-weight:500; }
+  .hero p.lead{ font-size:1.1rem; color:var(--text-dim); max-width:520px; margin-bottom:34px; }
+  .btnrow{ display:flex; gap:16px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:14px 26px; border-radius:var(--radius);
+    font-size:0.92rem; font-weight:600; text-decoration:none;
+    border:1px solid var(--line-strong); transition:all .2s;
+  }
+  .btn-primary{ background:#102A43; color:#ffffff; border-color:#102A43; }
+  .btn-primary:hover{ background:#22C55E; border-color:#22C55E; color:#102A43; }
+  .btn-ghost{ color:var(--text); }
+  .btn-ghost{ border-color:#102A43; }
+  .btn-ghost:hover{ border-color:#22C55E; color:var(--green); }
+
+  /* ---------- FIELD READOUT (signature element) ---------- */
+  .readout{
+    background:var(--bg-card); border:1px solid var(--line-strong); border-radius:8px;
+    padding:26px; position:relative; overflow:hidden;
+    box-shadow:0 10px 30px rgba(16,42,67,0.08);
+  }
+  .readout::before{
+    content:''; position:absolute; top:0; left:0; right:0; height:2px;
+    background:linear-gradient(90deg, var(--green), var(--teal), var(--gold)); height:4px;
+  }
+  .readout-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
+  .readout-title{ font-family:'IBM Plex Mono', monospace; font-size:0.75rem; letter-spacing:0.06em; color:var(--text-faint); text-transform:uppercase; }
+  .live-pill{ display:flex; align-items:center; gap:6px; font-family:'IBM Plex Mono', monospace; font-size:0.7rem; color:var(--green); }
+  .live-dot{ width:6px; height:6px; border-radius:50%; background:var(--green); animation:pulse 1.8s infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+  .readout-loc{ font-family:'IBM Plex Mono', monospace; font-size:0.82rem; color:var(--text-dim); margin-bottom:18px; display:flex; align-items:center; gap:8px;}
+
+  .metrics{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:20px; }
+  .metric{ background:var(--bg-alt); border:1px solid var(--line); border-radius:6px; padding:14px 10px; text-align:center; }
+  .metric-val{ font-family:'IBM Plex Mono', monospace; font-size:1.5rem; font-weight:600; color:var(--text); }
+  .metric-val span{ font-size:0.85rem; color:var(--text-faint); }
+  .metric-label{ font-size:0.68rem; letter-spacing:0.05em; color:var(--text-faint); text-transform:uppercase; margin-top:4px; }
+
+  .alert-row{
+    display:flex; align-items:flex-start; gap:10px;
+    background:rgba(34,197,94,0.14); border:1px solid rgba(21,128,61,0.45);
+    border-radius:6px; padding:12px 14px; margin-bottom:14px; font-size:0.82rem; color:#14532d;
+  }
+  .alert-row b{ color:var(--amber); }
+
+  .advice-row{
+    display:flex; align-items:flex-start; gap:10px;
+    background:rgba(16,42,67,0.06); border:1px solid rgba(16,42,67,0.22);
+    border-radius:6px; padding:12px 14px; font-size:0.82rem; color:#102A43;
+  }
+  .advice-row b{ color:var(--teal); }
+
+  /* ---------- SECTION SHARED ---------- */
+  section{ padding:110px 0; border-bottom:1px solid var(--line); }
+  .sec-head{ margin-bottom:52px; max-width:640px; }
+  .sec-eyebrow{ font-family:'IBM Plex Mono', monospace; font-size:0.78rem; color:var(--green); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:14px; }
+  .sec-head h2{ font-size:clamp(1.8rem,3.2vw,2.6rem); color:var(--text); }
+  .sec-head p{ color:var(--text-dim); margin-top:14px; font-size:1.02rem; }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{ display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start; }
+  .about-grid p{ color:var(--text-dim); font-size:1.03rem; margin-bottom:18px; }
+  .about-grid p b{ color:var(--text); font-weight:600; }
+  .stat-block{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .stat{ border-left:4px solid var(--green); padding-left:16px; }
+  .stat:nth-child(2){ border-left-color:var(--teal); }
+  .stat:nth-child(3){ border-left-color:var(--gold); }
+  .stat:nth-child(4){ border-left-color:var(--green); }
+  .stat-num{ font-family:'Fraunces', serif; font-size:2.1rem; color:var(--text); }
+  .stat-label{ font-size:0.82rem; color:var(--text-faint); margin-top:4px; }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
+  .skill-col{ background:var(--bg); padding:32px 28px; }
+  .skill-col h3{ font-size:1.05rem; color:var(--text); margin-bottom:18px; display:flex; align-items:center; gap:10px; }
+  .skill-col h3::before{ content:''; width:10px; height:10px; background:var(--green); border-radius:2px; }
+  .skill-col:nth-child(2) h3::before{ background:var(--teal); }
+  .skill-col:nth-child(3) h3::before{ background:var(--gold); }
+  .skill-col ul{ list-style:none; }
+  .skill-col li{ color:var(--text-dim); font-size:0.92rem; padding:7px 0; border-bottom:1px dashed var(--line-strong); }
+  .skill-col li:last-child{ border-bottom:none; }
+
+  /* ---------- PROJECTS ---------- */
+  .projects-grid{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .project-card{
+    background:var(--bg-card); border:1px solid var(--line); border-radius:8px; padding:30px;
+    display:flex; flex-direction:column; gap:14px; transition:border-color .25s, transform .25s, box-shadow .25s;
+  }
+  .project-card:hover{ border-color:var(--gold); transform:translateY(-3px); box-shadow:0 10px 24px rgba(16,42,67,0.08); }
+  .project-card.featured{ border-top:4px solid var(--gold); grid-column:1 / -1; display:grid; grid-template-columns:1fr 1fr; gap:30px; align-items:center; }
+  .project-tag{ font-family:'IBM Plex Mono', monospace; font-size:0.7rem; color:var(--green); letter-spacing:0.06em; text-transform:uppercase; }
+  .project-card h3{ font-size:1.35rem; color:var(--text); }
+  .project-card p{ color:var(--text-dim); font-size:0.92rem; }
+  .tagrow{ display:flex; gap:8px; flex-wrap:wrap; margin-top:4px; }
+  .tagrow span{ font-family:'IBM Plex Mono', monospace; font-size:0.7rem; color:var(--text-dim); border:1px solid var(--line-strong); padding:4px 9px; border-radius:20px; }
+  .project-link{ margin-top:6px; font-size:0.85rem; color:var(--teal); text-decoration:none; display:inline-flex; align-items:center; gap:6px; font-weight:600; }
+  .project-link:hover{ color:var(--green); }
+
+  .mini-readout{ background:var(--bg-alt); border:1px solid var(--line); border-radius:6px; padding:18px; }
+  .mini-readout .metrics{ margin-bottom:14px; }
+  .mini-readout .metric{ padding:10px 6px; background:var(--bg-card); }
+  .mini-readout .metric-val{ font-size:1.15rem; }
+
+  /* ---------- JOURNEY / TIMELINE ---------- */
+  .timeline{ position:relative; padding-left:32px; }
+  .timeline::before{ content:''; position:absolute; left:5px; top:6px; bottom:6px; width:2px; background:var(--line-strong); }
+  .tl-item{ position:relative; padding-bottom:40px; }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-item::before{ content:''; position:absolute; left:-32px; top:4px; width:12px; height:12px; border-radius:50%; background:var(--bg); border:2px solid var(--green); }
+  .tl-item:nth-child(even)::before{ border-color:var(--teal); }
+  .tl-item:nth-child(3n)::before{ border-color:var(--amber); }
+  .tl-item.current::before{ background:#22C55E; border-color:#15803d; box-shadow:0 0 0 5px rgba(34,197,94,0.30); }
+  .tl-date{ font-family:'IBM Plex Mono', monospace; font-size:0.75rem; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.05em; }
+  .tl-role{ font-size:1.15rem; color:var(--text); margin:4px 0 6px; font-family:'Fraunces', serif; font-weight:600; }
+  .tl-org{ color:var(--green); font-size:0.9rem; font-weight:600; margin-bottom:6px; }
+  .tl-desc{ color:var(--text-dim); font-size:0.92rem; max-width:560px; }
+
+  /* ---------- EDUCATION ---------- */
+  .edu-grid{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .edu-card{ background:var(--bg-card); border:1px solid var(--line); border-top:4px solid var(--gold); border-radius:8px; padding:28px; }
+  .edu-card .mono{ font-size:0.75rem; color:var(--amber); letter-spacing:0.06em; text-transform:uppercase; }
+  .edu-card h3{ font-size:1.2rem; color:var(--text); margin:10px 0 8px; }
+  .edu-card p{ color:var(--text-dim); font-size:0.92rem; }
+
+  /* ---------- CONTACT ---------- */
+  .contact-inner{ display:grid; grid-template-columns:1.2fr 0.8fr; gap:56px; align-items:center; }
+  .contact-inner h2{ font-size:clamp(2rem,4vw,3rem); color:var(--text); margin-bottom:18px; }
+  .contact-inner p{ color:var(--text-dim); max-width:460px; margin-bottom:28px; }
+  .contact-list{ list-style:none; display:flex; flex-direction:column; gap:16px; }
+  .contact-list a{ color:var(--text); text-decoration:none; font-size:1.02rem; display:flex; align-items:center; gap:12px; transition:color .2s; }
+  .contact-list a:hover{ color:var(--green); }
+  .contact-list .ic{ width:34px; height:34px; border:1px solid var(--line-strong); border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono', monospace; font-size:0.75rem; color:var(--green); flex-shrink:0; }
+
+  footer{ padding:32px 0; text-align:center; }
+  footer p{ color:var(--text-faint); font-size:0.82rem; font-family:'IBM Plex Mono', monospace; }
+
+  #about, #journey{ background:var(--bg-alt); }
+  .reveal{ opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  @media (max-width:860px){
+    .navlinks{ display:none; }
+    .navtoggle{ display:block; }
+    .hero-grid{ grid-template-columns:1fr; }
+    .about-grid{ grid-template-columns:1fr; gap:36px; }
+    .skills-grid{ grid-template-columns:1fr; }
+    .projects-grid{ grid-template-columns:1fr; }
+    .project-card.featured{ border-top:4px solid var(--gold); grid-template-columns:1fr; }
+    .edu-grid{ grid-template-columns:1fr; }
+    .contact-inner{ grid-template-columns:1fr; }
+    section{ padding:70px 0; }
+    .wrap{ padding:0 22px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="#" class="logo">Toumi <span>Amani</span></a>
+    <ul class="navlinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#journey">Journey</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" style="border-bottom:1px solid var(--line);">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Field &amp; Code</div>
+      <h1>Growing ideas<br>from <em>soil</em> to <em>software</em>.</h1>
+      <p class="lead">I'm Toumi Amani — an agricultural engineering student and web developer who builds practical digital tools for real problems, on the farm and off it.</p>
+      <div class="btnrow">
+        <a href="#projects" class="btn btn-primary">See my work</a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      </div>
+    </div>
+
+    <div class="readout reveal">
+      <div class="readout-head">
+        <span class="readout-title">Sound Farm — Field Monitor</span>
+        <span class="live-pill"><span class="live-dot"></span>LIVE</span>
+      </div>
+      <div class="readout-loc">📍 Plot position: 33.35° N, 10.50° E</div>
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-val" id="m-temp">27<span>°C</span></div>
+          <div class="metric-label">Temperature</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val" id="m-hum">64<span>%</span></div>
+          <div class="metric-label">Humidity</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val" id="m-soil">38<span>%</span></div>
+          <div class="metric-label">Soil moisture</div>
+        </div>
+      </div>
+      <div class="alert-row"><span>⚠️</span><span><b>Alert:</b> Humidity trending low for the next 48h — irrigation window recommended before sunrise.</span></div>
+      <div class="advice-row"><span>🌱</span><span><b>Ask the expert:</b> "Why are my olive leaves curling?" → Likely water stress combined with heat; check drip intervals and mulch coverage.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <div class="sec-eyebrow">About</div>
+      <h2 style="margin-bottom:22px;">Two fields, one way of thinking.</h2>
+      <p>I'm currently studying <b>agricultural engineering</b>, and alongside that I completed a <b>web development certificate with GoMyCode</b>. Most people see those as separate paths — I see them as the same skill applied twice: understand a system, find where it's inefficient, and build something that fixes it.</p>
+      <p>That mindset is what led me to build <b>Sound Farm</b>, a tool that gives farmers live environmental data for their exact location and expert-style guidance when something looks wrong — the kind of tool I wished existed while studying the field myself.</p>
+      <p>Outside of coursework and code, I lead teams. I currently lead a project team at <b>Enactus ISACM</b>, and I've held leadership roles across student and youth associations for several years — from music clubs to civic organizations.</p>
+    </div>
+    <div class="stat-block reveal">
+      <div class="stat"><div class="stat-num">4+</div><div class="stat-label">Apps built — weather, delivery, Connect Four, Sound Farm</div></div>
+      <div class="stat"><div class="stat-num">5</div><div class="stat-label">Leadership &amp; club roles held</div></div>
+      <div class="stat"><div class="stat-num">1</div><div class="stat-label">Web development certificate — GoMyCode</div></div>
+      <div class="stat"><div class="stat-num">2</div><div class="stat-label">Fields mastered in parallel — agriculture &amp; web dev</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section id="skills" style="padding-bottom:0;">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">Skills</div>
+      <h2>What I bring to the table.</h2>
+    </div>
+  </div>
+  <div class="skills-grid reveal">
+    <div class="skill-col">
+      <h3>Web Development</h3>
+      <ul>
+        <li>HTML5 / CSS3 / JavaScript</li>
+        <li>Responsive &amp; mobile-first design</li>
+        <li>Weather &amp; location-based APIs</li>
+        <li>Front-end app logic &amp; state management</li>
+        <li>Git &amp; version control basics</li>
+      </ul>
+    </div>
+    <div class="skill-col">
+      <h3>Agriculture</h3>
+      <ul>
+        <li>Agronomic fundamentals &amp; crop systems</li>
+        <li>Environmental monitoring (temperature, humidity, soil)</li>
+        <li>Irrigation &amp; resource-efficiency thinking</li>
+        <li>Translating field problems into digital solutions</li>
+      </ul>
+    </div>
+    <div class="skill-col">
+      <h3>Leadership &amp; Teamwork</h3>
+      <ul>
+        <li>Team &amp; project leadership (Enactus ISACM)</li>
+        <li>Community &amp; club management</li>
+        <li>Budget &amp; treasury oversight</li>
+        <li>Public speaking &amp; event coordination</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">Projects</div>
+      <h2>Things I've built.</h2>
+      <p>A mix of agri-tech and general web development — each one solving a specific, concrete problem.</p>
+    </div>
+
+    <div class="projects-grid">
+
+      <div class="project-card featured reveal">
+        <div>
+          <div class="project-tag">Featured · Agri-Tech</div>
+          <h3 style="margin-top:8px;">Sound Farm</h3>
+          <p>A smart-agriculture assistant. Enter your field's position and instantly see temperature, humidity, and soil conditions, get automatic alerts when conditions turn risky, and ask farming questions to get expert-style answers and solutions — like having an agronomist on call.</p>
+          <div class="tagrow"><span>Geolocation</span><span>Weather API</span><span>Alerts</span><span>Q&amp;A Assistant</span></div>
+          <a href="https://frontendproject-omega-weld.vercel.app" class="project-link">View project →</a>
+        </div>
+        <div class="mini-readout">
+          <div class="metrics">
+            <div class="metric"><div class="metric-val">29<span>°C</span></div><div class="metric-label">Temp</div></div>
+            <div class="metric"><div class="metric-val">58<span>%</span></div><div class="metric-label">Humidity</div></div>
+            <div class="metric"><div class="metric-val">41<span>%</span></div><div class="metric-label">Soil</div></div>
+          </div>
+          <div class="advice-row"><span>🌾</span><span>Conditions favorable — no action needed today.</span></div>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-tag">Web App</div>
+        <h3>Weather App</h3>
+        <p>A clean, location-based weather app showing real-time forecasts and conditions for any city.</p>
+        <div class="tagrow"><span>JavaScript</span><span>Weather API</span><span>Responsive UI</span></div>
+        <a href="#" class="project-link">View project →</a>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-tag">Web App</div>
+        <h3>Livraison App</h3>
+        <p>A delivery-service application built to streamline ordering and tracking deliveries from request to drop-off.</p>
+        <div class="tagrow"><span>HTML/CSS/JS</span><span>UI/UX</span></div>
+        <a href="#" class="project-link">View project →</a>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-tag">Game</div>
+        <h3>Connect Four</h3>
+        <p>A fully playable Connect Four game built from scratch, with win-detection logic and an interactive grid.</p>
+        <div class="tagrow"><span>JavaScript</span><span>Game Logic</span><span>DOM</span></div>
+        <a href="#" class="project-link">View project →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= JOURNEY / LEADERSHIP ================= -->
+<section id="journey">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">Journey</div>
+      <h2>Leadership &amp; involvement.</h2>
+      <p>A timeline of the teams and communities I've led, managed, or contributed to.</p>
+    </div>
+
+    <div class="timeline reveal">
+      <div class="tl-item current">
+        <div class="tl-date">Current</div>
+        <div class="tl-role">Team Leader</div>
+        <div class="tl-org">Enactus ISACM</div>
+        <div class="tl-desc">Leading a project team focused on turning entrepreneurial and social-impact ideas into action within the Enactus network.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2024-2025</div>
+        <div class="tl-role">President</div>
+        <div class="tl-org">Sound Wave Music Club</div>
+        <div class="tl-desc">Headed the club's leadership, overseeing its direction, events, and members.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2021-2022</div>
+        <div class="tl-role">Team Leader</div>
+        <div class="tl-org">Tunisia 88 Music Club</div>
+        <div class="tl-desc">Led a team within the music club, coordinating members and activities.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2021-2022</div>
+        <div class="tl-role">Treasurer</div>
+        <div class="tl-org">Youth Club</div>
+        <div class="tl-desc">Managed the club's finances and budgeting.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2019-2024</div>
+        <div class="tl-role">Member</div>
+        <div class="tl-org">JCI Mednine</div>
+        <div class="tl-desc">Contributed as a member of Junior Chamber International, Mednine chapter.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EDUCATION ================= -->
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">Education &amp; Certification</div>
+      <h2>Foundations.</h2>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card reveal">
+        <div class="mono">In Progress</div>
+        <h3>Agricultural Engineering</h3>
+        <p>ISACM (Institut Supérieur Agricole de Chott Mariem)</p>
+      </div>
+      <div class="edu-card reveal">
+        <div class="mono">Certificate</div>
+        <h3>Web Development</h3>
+        <p>GoMyCode</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" style="border-bottom:none;">
+  <div class="wrap contact-inner">
+    <div class="reveal">
+      <div class="sec-eyebrow">Contact</div>
+      <h2>Let's grow something together.</h2>
+      <p>Whether it's an agri-tech idea, a web project, or a team that needs a leader — I'm open to talking.</p>
+    </div>
+    <ul class="contact-list reveal">
+      <li><a href="mailto:toumiamani32@gmail.com"><span class="ic">@</span> toumiamani32@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/toumi-amani-914a123ab" target="_blank"><span class="ic">in</span> www.linkedin.com/in/toumi-amani-914a123ab</a></li>
+      <li><a href="https://github.com/ToumiAmani53-lab" target="_blank"><span class="ic">gh</span>https://github.com/ToumiAmani53-lab </a></li>
+      <li><a href="tel:+21625803590"><span class="ic">☎</span> +216 25 803 590</a></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p>Toumi Amani — Agricultural Engineering &amp; Web Development · Tunisia</p>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const items = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  }, {threshold:0.12});
+  items.forEach(i=>io.observe(i));
+
+  // Gentle sensor jitter on hero readout
+  function jitter(id, base, range, unit){
+    const el = document.getElementById(id);
+    if(!el) return;
+    setInterval(()=>{
+      const val = (base + (Math.random()*range*2 - range)).toFixed(0);
+      el.innerHTML = val + '<span>' + unit + '</span>';
+    }, 2600);
+  }
+  jitter('m-temp', 27, 1.2, '°C');
+  jitter('m-hum', 64, 2.5, '%');
+  jitter('m-soil', 38, 2, '%');
+</script>
+
+</body>
+</html>
